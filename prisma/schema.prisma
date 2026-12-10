@@ -87,6 +87,8 @@ model VideoRevision {
   tags           String[] @default([])
   summary        String?
   filmstrip      Json?
+  // Frames per second, from ffprobe; null until the worker's downscaled step has run.
+  fps            Float?
   latestForVideo Video?   @relation("VideoLatestRevision")
 
   processingJob VideoProcessingJob?
